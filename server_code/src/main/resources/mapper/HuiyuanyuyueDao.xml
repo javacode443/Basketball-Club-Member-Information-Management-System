@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.HuiyuanyuyueDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.HuiyuanyuyueEntity" id="huiyuanyuyueMap">
+        <result property="changdimingcheng" column="changdimingcheng"/>
+        <result property="changdimianji" column="changdimianji"/>
+        <result property="keyueshijian" column="keyueshijian"/>
+        <result property="huiyuanzhanghao" column="huiyuanzhanghao"/>
+        <result property="huiyuanxingming" column="huiyuanxingming"/>
+        <result property="yuyueshijian" column="yuyueshijian"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.HuiyuanyuyueView" >
+
+		SELECT  huiyuanyuyue.* FROM huiyuanyuyue  huiyuanyuyue 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.HuiyuanyuyueView" >
+		SELECT * FROM huiyuanyuyue  huiyuanyuyue <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
